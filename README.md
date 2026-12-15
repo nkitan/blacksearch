@@ -28,3 +28,7 @@ it leaves behind with the user able to grep anything outta good ol' sudo'ed pacm
 
 based on the MIT license
 written by nkitan on feb, the 17th
+
+## License
+
+MIT — see [LICENSE](LICENSE).
