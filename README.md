@@ -13,8 +13,8 @@ BUILD IT YOURSELF
 
 1. Clone the Repository using - git clone https://github.com/nkitan/blacksearch 
 2. Head over to blacksearch directory using - cd blacksearch
-3. set execution privilages using - chmod +x blacksearch.sh
-4. execute script using - ./blacksearch.sh
+3. set execution privilages using - chmod +x scripts/blacksearch.sh
+4. execute script using - ./scripts/blacksearch.sh
 
 
 You can now run it using blacksearch along with the search query / item
