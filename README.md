@@ -66,6 +66,7 @@ Written by nkitan.
 
 ```bash
 bash -n scripts/blacksearch.sh
+./scripts/blacksearch.sh --help   # Usage; installs nothing
 ```
 
 ## License
