@@ -1,33 +1,72 @@
-___________________________________________________________________________________________________________
+# blacksearch
 
-BLACKSEARCH ,the tool search for BlackArch Linux
+A tool to search BlackArch Linux tools: it installs a `blacksearch` shell
+alias backed by `pacman -Sgg | grep blackarch …`, giving access to over
+2000 BlackArch packages for easy tool discovery.
 
-- access to over 2000 tools
-- provides easy tool discovery
-- supports sh detection
-- uses blackarch as base
+## Features
 
--------------------------------------------------
+- Access to over 2000 BlackArch tools.
+- Easy tool discovery from the shell.
+- Detects whether you run zsh or bash and installs the alias accordingly.
 
-BUILD IT YOURSELF
+## Quick start
 
-1. Clone the Repository using - git clone https://github.com/nkitan/blacksearch 
-2. Head over to blacksearch directory using - cd blacksearch
-3. set execution privilages using - chmod +x scripts/blacksearch.sh
-4. execute script using - ./scripts/blacksearch.sh
+```bash
+git clone https://github.com/nkitan/blacksearch
+cd blacksearch
+chmod +x scripts/blacksearch.sh
+./scripts/blacksearch.sh
+```
 
+The script detects your shell, asks you to confirm, then appends a
+`blacksearch` alias to your `.zshrc` or `.bashrc`. Restart your shell (or
+source the rc file) to activate it.
 
-You can now run it using blacksearch along with the search query / item
-for eg.
-$> blacksearch QUERY                                                                                                              <ENTER>                                                                                                                           QUERY-RESULTS                                                                                                                            $>
+Requires a BlackArch system (the alias queries the local `pacman` package
+database).
 
------------------------------------------------- 
+## Usage
 
-it has bugs as of right now.
-it leaves behind with the user able to grep anything outta good ol' sudo'ed pacman. This shall be our main priority(to fix, obviously). Please feel free to contribute and talk to me about it. Forking is also a thing, feel free to fork your very own custom search.
+```bash
+blacksearch QUERY
+```
 
-based on the MIT license
-written by nkitan on feb, the 17th
+For example:
+
+```bash
+$ blacksearch nmap
+<matching BlackArch tool names-scrolling output>
+```
+
+The alias expands to (roughly):
+
+```bash
+sudo pacman -Sgg | grep blackarch | cut -d' ' -f2 | sort -u | grep
+```
+
+so your `QUERY` becomes the final `grep` filter over the BlackArch package
+list.
+
+> It has bugs as of right now: effectively, after installing the alias you
+> are able to grep anything out of the good ol' `sudo`'ed pacman output.
+> Fixing that is the main priority. Contributions welcome — feel free to
+> fork your very own custom search.
+
+## Project structure
+
+```
+scripts/
+└── blacksearch.sh   # Detects zsh/bash, appends the blacksearch alias to the rc file
+```
+
+Written by nkitan.
+
+## Development
+
+```bash
+bash -n scripts/blacksearch.sh
+```
 
 ## License
 

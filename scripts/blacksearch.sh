@@ -1,17 +1,18 @@
+#!/usr/bin/env bash
 function validor()
 {
 if [ -n "`$SHELL -c 'echo $ZSH_VERSION'`" ]; then                         #Check sh version
      #assume Zsh    
      echo "ZSH Detected! Confirm?"
-       read choice
+       read -r choice
        if [[ "$choice" == 'y' || "$choice" == 'Y' ]];then
          local decider=1
        fi   
 elif [ -n "`$SHELL -c 'echo $BASH_VERSION'`" ]; then
       # assume Bash
       echo "Bash Detected! Confirm?"
-       read choice
-      if [[ "$choice" -eq 'y' || "$choice" -eq 'Y' ]];then
+       read -r choice
+      if [[ "$choice" == 'y' || "$choice" == 'Y' ]];then
         local decider=2
       fi
 else
